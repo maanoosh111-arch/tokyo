@@ -1,0 +1,918 @@
+BUILD A COMPLETE FULL-STACK E-COMMERCE WEBSITE — STRICT VISUAL REFERENCE REPLICATION
+Build a complete, production-ready, full-stack e-commerce web application with two main interfaces:
+Customer Storefront: /
+Private Chef/Admin Dashboard: /chef
+CRITICAL PRIORITY: STRICTLY REPLICATE THE ATTACHED WEBSITE REFERENCE
+THE ATTACHED WEBSITE SCREENSHOT IS THE ABSOLUTE AND NON-NEGOTIABLE SOURCE OF TRUTH FOR THE ENTIRE VISUAL DESIGN.
+This is NOT a request to create a website inspired by the reference, based on its general aesthetic, or using similar design elements.
+This is a request to reproduce its actual visual identity as closely as technically possible.
+DESIGN REFERENCE LOCK — MANDATORY
+Before writing any code:
+Carefully inspect the attached reference image.
+Analyze its complete visual structure, composition, proportions, spacing, alignment, typography, colors, backgrounds, borders, shadows, buttons, cards, navigation, and visual hierarchy.
+Identify the exact visual characteristics that make the reference recognizable.
+Treat those characteristics as fixed design rules throughout the entire development process.
+DO NOT reinterpret, modernize, redesign, simplify, or creatively improve the reference.
+Your job is to reproduce the reference, not to exercise independent design creativity.
+VISUAL FIDELITY RULES
+The following rules are mandatory:
+Colors
+Extract and reproduce the colors from the reference.
+Maintain the same background colors, surface colors, text colors, borders, and accent colors.
+Do not introduce additional colors unless absolutely necessary for functional status indicators.
+Do not replace the original palette with a trendy or more modern palette.
+Typography
+Match the reference's typography style as closely as possible.
+Reproduce font weights, sizes, line heights, letter spacing, text alignment, and hierarchy.
+Do not introduce unrelated font families or decorative typography.
+If the exact font cannot be identified, use the closest available alternative.
+Layout and Spacing
+Preserve the reference's layout structure and proportions.
+Match its container widths, section heights, margins, padding, alignment, and spacing.
+Do not arbitrarily change the positioning or proportions of elements.
+Maintain the same visual density and whitespace distribution.
+Components
+Reproduce the reference's buttons, cards, navigation elements, input fields, borders, corner radii, shadows, and other UI components.
+Do not substitute them with generic UI components.
+Do not use default browser styling.
+Do not introduce unnecessary gradients, glassmorphism, neumorphism, glowing effects, or decorative elements unless they are present in the reference.
+Images and Visual Elements
+Preserve the reference's image presentation, aspect ratios, cropping, positioning, and visual treatment.
+Do not add decorative illustrations, unnecessary icons, or stock graphics that change the original aesthetic.
+NO CREATIVE DEVIATION
+The following are STRICTLY PROHIBITED:
+Creating a completely different visual style.
+Using a generic e-commerce template.
+Applying a typical SaaS dashboard aesthetic.
+Making the website look like a Bootstrap, Material UI, or Tailwind template.
+Replacing the reference's layout with a more conventional layout.
+Introducing different card designs, button styles, or navigation patterns.
+Adding unnecessary animations or transitions.
+Changing the color palette because another combination looks better.
+Using random design trends or AI-generated styling decisions.
+If you are unsure how an element should look, derive its appearance from the attached reference. Never invent a new visual direction.
+DESIGN CONSISTENCY ACROSS ALL PAGES
+The reference's visual identity must remain consistent across:
+Customer storefront.
+Product cards.
+Product detail modal.
+Shopping cart.
+Checkout interface.
+Order tracking modal.
+Success screen.
+Footer.
+Chef login screen.
+Chef dashboard.
+Active orders.
+Archived orders.
+Analytics.
+Store settings.
+For components that do not have an exact equivalent in the reference, reuse the closest existing visual pattern.
+For example:
+A new modal must follow the reference's existing surface, spacing, typography, and border treatment.
+A new dashboard card must reuse the reference's card styling.
+New buttons must reuse the reference's button design.
+New forms must reuse the reference's input styling.
+Do not create a second design system for the admin dashboard.
+RESPONSIVE DESIGN
+Maintain the same design identity across desktop, tablet, and mobile.
+Responsive behavior must adapt the existing design rather than introduce an entirely different visual style.
+Preserve:
+Visual hierarchy.
+Typography character.
+Color relationships.
+Component styling.
+Spacing proportions.
+Overall brand identity.
+Do not use responsiveness as an excuse to redesign the interface.
+VISUAL QUALITY CONTROL — REQUIRED
+After implementation:
+Render the website and inspect actual screenshots.
+Compare the result against the attached reference.
+Identify differences in layout, typography, colors, spacing, borders, and component styling.
+Correct those differences.
+Repeat the comparison until the result closely matches the reference.
+Do not consider the design complete simply because the website looks attractive.
+The acceptance criterion is visual similarity to the reference, not independent aesthetic quality.
+BUSINESS & BRAND CONFIGURATION
+
+Business description:
+TOKYO - Crepes & Shawara
+
+Website language:
+Arabic
+
+Customer service number:
+0123456789
+
+Hero section style:
+[Use the font "Metropolis Black" and type the word "TOKYO" exactly like it is shown in the reference image, and make every character reacts with the mouse cursor in 3D "when the mouse cursor hover on a character, that character flips with a cool animation to one of the products images" Forr example, if the mouse hover on the letter O, it converts to one of the products images that are synced with the Google Spreadsheet, in a 3D way, like it is flipped to become one of the product images]
+
+Website logo and favicon:
+[https://res.cloudinary.com/h74mxqsb/image/upload/v1796029915/TKYO-ICN_mnliiv.png]
+
+Google Spreadsheet ID:
+[1HlXgDTdGNHVbx-h1PgL9LnjjQiIrohjlPfiyV09qK90]
+
+TECHNICAL STACK & ARCHITECTURE
+Use ONLY HTML, CSS, and JavaScript.
+Frontend: HTML, CSS, and vanilla JavaScript.
+Backend: Node.js with Express (JavaScript).
+Development: Express server with appropriate development tooling.
+Production: Serve the completed frontend through Express.
+API: RESTful /api/* endpoints.
+Responsive, mobile-first implementation.
+JSON body limit of at least 15 MB for payment receipt uploads.
+Do not use TypeScript. Do not use a separate UI framework or component library. Keep the implementation maintainable and modular.
+PRODUCT CATALOG — GOOGLE SHEETS MULTI-TAB SYNC
+Connect to the configured Google Spreadsheet.
+Each worksheet represents a product category.
+Dynamically discover worksheet tabs, with configurable default-tab fallback.
+Fetch each tab as RFC-4180-compliant CSV.
+Exact column structure:
+Product Name | Price | Cost | Profit | Description | Primary Image | Prev | Extra Images
+Rules:
+Ignore the Prev column completely.
+Ignore spreadsheet formulas such as =IMAGE(...) when extracting image URLs.
+Support multiple extra image URLs and trailing columns, excluding Prev.
+Keep Cost and Profit strictly internal to the server. Never expose them through /api/products.
+If Profit is blank but Cost and Price exist, calculate Profit = Price - Cost.
+Snapshot unitProfitSnapshot into each order at checkout.
+Never generate fake products or placeholders if the sheet is empty.
+Show an honest empty-catalog state with a refresh button.
+Use a short cache TTL (15 seconds) and support ?fresh=1.
+PERSISTENCE — SUPABASE
+Persist the following reliably using Supabase:
+Orders.
+Order statuses.
+Rejection reasons.
+Archive flags.
+Store settings.
+Customer order histories.
+Synchronize on startup and every order creation, update, archive, or deletion.
+Ensure all active orders, archived orders, and customer order histories remain consistent across sessions and devices.
+SECTION 1 — CUSTOMER STOREFRONT (/)
+Store Status
+Poll /api/settings every 5 seconds.
+If isOpen === false:
+Show a prominent closed-store alert.
+Display reopening time (openTime).
+Hide category navigation and all product cards.
+Display a Store Closed panel with opening time, closing time, and custom admin note.
+Disable checkout.
+Enforce the closed-store check on POST /api/orders.
+Sticky Header
+Clickable brand icon and logo that reset filters and scroll to top.
+Live search filtering product name, category, and description.
+Clear search button.
+My Orders button opening order-tracking modal.
+Cart button with live quantity badge opening the cart drawer.
+Hero Section
+Studio vignette / clean gradient backdrop.
+Centered brand logo.
+Animated arched headline using two curved SVG <textPath> phrases.
+Small center brand icon.
+Smooth directional reveal animation.
+Rising hero showcase image using the supplied Hero Image URL.
+Important: All hero styling must follow the reference's visual identity. Do not introduce an unrelated hero design.
+Category Navigation
+Sticky horizontal scrollable category pills.
+All Products button.
+One button per Google Sheets category.
+Active category state with subtle upward movement.
+Refresh Catalog button calling /api/products?fresh=1.
+Product Cards
+Responsive 1 / 2 / 3-column grid.
+Each card includes:
+4:3 image showcase.
+Primary Image and Extra Images carousel.
+Touch swipe.
+Hover navigation arrows.
+Pagination dots.
+Lazy loading.
+Brand-icon fallback for failed images.
+Product title.
+Two-line description.
+Bold price and currency label.
+Buy Now button.
+Add + button.
+Temporary Added ✓ feedback.
+Clicking the card opens Product Detail Modal.
+Card styling must strictly reuse the attached reference.
+Product Detail Modal
+Include:
+Full image gallery.
+Previous/next arrows.
+Thumbnail strip.
+Category tag.
+Product title and full description.
+Unit price.
+Quantity selector.
+Live line total.
+Buy Now.
+Add to Cart.
+Shareable Product URLs
+Generate English-only slugs using Latin letters, digits, hyphens, and underscores.
+Example: /Z-020 or /Nike-Sport.
+Strip non-Latin characters.
+Fall back to sanitized product ID if no Latin characters exist.
+Display read-only URL and Copy button with feedback.
+Browser History
+Opening a product pushes /${slug} using history.pushState.
+Closing restores /.
+Support browser back/forward through popstate.
+Direct product URLs automatically open the correct modal after catalog loading.
+Cart & Checkout Drawer
+Three steps:
+cart → checkout → success
+Persist cart in localStorage.
+Cart
+Product thumbnail.
+Category and description.
+Line total.
+Quantity controls.
+Individual delete.
+Clear Cart.
+Dynamic delivery fee from Chef Dashboard.
+Checkout
+Required fields:
+Full Name.
+Phone Number.
+Detailed Delivery Address.
+Optional Delivery Notes.
+Payment options:
+Four electronic transfer/e-wallet options with logos and distinct active border colors.
+Cash on Delivery.
+For electronic payments:
+Show unified transfer number.
+Copy button.
+Exact transfer amount.
+Required Sender Wallet/Account Phone.
+Mandatory payment receipt screenshot upload.
+accept="image/*".
+Maximum 8 MB.
+Convert to Base64 DataURL.
+Live image preview.
+Remove button.
+For COD:
+Show confirmation card with the complete total including delivery.
+Live invoice:
+Subtotal.
+Home Delivery Fee.
+Grand Total.
+Success
+Generated Order Code (e.g. ORD-1001).
+Payment and delivery summary.
+Customer service Copy and WhatsApp buttons.
+Track in My Orders button.
+Continue Shopping button.
+Broadcast updates through BroadcastChannel.
+My Orders Modal
+Poll /api/orders every 4 seconds.
+Listen to BroadcastChannel.
+Display active and archived orders.
+Keep orders until permanently deleted by admin.
+Highlight newly placed orders.
+Status badges:
+Pending.
+In Progress.
+Finished.
+Rejected.
+When rejected, show the exact admin-written rejection reason directly below the status badge.
+Display:
+Itemized products.
+Payment method.
+Sender wallet phone.
+Delivery address.
+Applied delivery fee.
+Grand total.
+Footer
+Dark-tinted background.
+Brand logo.
+Business description.
+Customer Service & Complaints card.
+Configured phone numbers.
+One-click Copy with feedback.
+Direct WhatsApp buttons.
+Delivery and payment summary tags.
+Copyright notice.
+Never include a link to /chef in the public footer.
+SECTION 2 — CHEF / ADMIN DASHBOARD (/chef)
+VISUAL REQUIREMENT: The dashboard must use the same visual language as the attached website reference. Do not automatically switch to a generic admin dashboard design.
+Login & Authentication
+Secure login card.
+Password/PIN input.
+Show/hide toggle.
+Server-side verification through POST /api/chef/auth.
+Use CHEF_PIN environment variable.
+Session cookie and localStorage.
+Send credentials with all /api/chef/* requests.
+Logout and Back to Store buttons.
+Real-Time Notifications
+Web Audio API.
+Unlock audio after initial user interaction.
+Crisp two-tone notification chime for newly received orders.
+Poll every 4 seconds.
+Toast notification.
+Mute/Unmute toggle.
+Test chime when enabled.
+BroadcastChannel synchronization across tabs.
+Tab 1 — Active Orders
+Filters with live counters:
+All.
+Pending.
+In Progress.
+Finished.
+Rejected.
+Order cards:
+Order Code.
+Creation time.
+Status.
+Customer name.
+Clickable telephone number.
+Delivery address.
+Customer notes.
+Rejection reason.
+Itemized products.
+Delivery fee.
+Grand total.
+Payment Verification
+Payment method logo/name.
+Sender wallet phone.
+Inspect Receipt button.
+COD / Missing Receipt badges.
+Receipt modal:
+Transfer details.
+Expected total.
+Scrollable high-resolution receipt.
+Download Image button.
+Order Actions
+Pending:
+Start Preparing → In Progress.
+Reject Order → confirmation modal with required rejection reason.
+In Progress:
+Confirm Finished & Delivered → Finished and isPaid = true.
+Reject Order.
+Finished / Rejected:
+Archive Order.
+Thermal Receipt Printing
+Print button on every order.
+window.print().
+80mm thermal receipt layout.
+#printable-receipt-container.
+Include brand header, order code, date/time, customer/address, payment details, products, delivery fee, grand total, and support numbers.
+Tab 2 — Archived Orders
+Never automatically delete or expire archived orders.
+Persist across devices.
+Table containing order code, customer, status, payment method/wallet, total, date, receipt viewer, and print button.
+Actions:
+Multi-select checkboxes.
+Select All.
+Delete Selected (Bulk).
+Clear All Archive.
+Individual Delete.
+Every permanent deletion requires confirmation.
+Set isDeletedFromArchive = true and remove the order from both Archive and My Orders.
+Tab 3 — Sales & Profits Analytics
+Period filters:
+Today.
+Last 7 Days.
+Last 30 Days.
+Optional baseline reset:
+POST /api/chef/sales-profits/reset
+Calculate KPIs using Finished orders only:
+Total Sales Revenue.
+Total Net Profit.
+Profit Margin %.
+Successful Completed Orders.
+Total Items Sold.
+Net Profit:
+Sum of unitProfitSnapshot × quantity across sold items.
+IMPORTANT: Show unified business revenue and profit. Never split profits between individuals or partners.
+Detail Sub-Tabs
+Completed Orders Table
+Order code.
+Customer name and phone.
+Sold items.
+Payment method/wallet.
+Total.
+Completion date/time.
+Print Receipt.
+Sold Products Log Table
+Product name.
+Category.
+Quantity sold.
+Unit price.
+Line total.
+Unit/total product profit.
+Order code.
+Exact sale date/time.
+Totals footer.
+Tab 4 — Store Settings & Catalog Preview
+Store Control
+Live Open/Closed badge.
+Open/Close toggle.
+Opening time.
+Closing time.
+Customer Note textarea.
+Home Delivery Fee numeric input.
+Saving delivery fee must immediately update customer cart, checkout invoice, footer, and new orders.
+Prevent background polling from overwriting unsaved fields while the admin is typing.
+Synced Catalog Table
+Display:
+Product thumbnail.
+Product name.
+Category.
+Price.
+Description.
+Include Refresh from Google Sheets button.
+Keep internal cost/profit information separate from public endpoints.
+FINAL EXECUTION RULES
+Before considering the project complete, verify the following:
+A. Visual Reference Compliance
+The attached reference was analyzed before implementation.
+Colors match the reference.
+Typography matches the reference.
+Layout proportions match the reference.
+Card styling matches the reference.
+Button styling matches the reference.
+Borders, radii, and shadows match the reference.
+Spacing and visual hierarchy match the reference.
+No unrelated design system was introduced.
+Every page maintains the same visual identity.
+B. Functionality
+Google Sheets integration works.
+Product categories load dynamically.
+Search and filtering work.
+Product details and shareable URLs work.
+Cart persists correctly.
+Electronic payments and receipt uploads work.
+COD works.
+Orders persist through Supabase.
+Order tracking works.
+Admin authentication works.
+Order management works.
+Archiving and deletion work.
+Sales and profit calculations are accurate.
+Store settings synchronize correctly.
+Thermal receipt printing works.
+C. Final Instruction
+Do not sacrifice functionality for appearance, and do not sacrifice visual fidelity for convenience.
+Implement the complete application, test every major feature, inspect the rendered screenshots, and correct visual deviations from the attached reference.
+REMEMBER: THE REFERENCE IS THE DESIGN. YOUR JOB IS TO REPRODUCE IT, NOT TO INVENT A NEW ONE.# BUILD A COMPLETE FULL-STACK E-COMMERCE WEBSITE — STRICT VISUAL REFERENCE REPLICATION
+Build a complete, production-ready, full-stack e-commerce web application with two main interfaces:
+Customer Storefront: /
+Private Chef/Admin Dashboard: /chef
+CRITICAL PRIORITY: STRICTLY REPLICATE THE ATTACHED WEBSITE REFERENCE
+THE ATTACHED WEBSITE SCREENSHOT IS THE ABSOLUTE AND NON-NEGOTIABLE SOURCE OF TRUTH FOR THE ENTIRE VISUAL DESIGN.
+This is NOT a request to create a website inspired by the reference, based on its general aesthetic, or using similar design elements.
+This is a request to reproduce its actual visual identity as closely as technically possible.
+DESIGN REFERENCE LOCK — MANDATORY
+Before writing any code:
+Carefully inspect the attached reference image.
+Analyze its complete visual structure, composition, proportions, spacing, alignment, typography, colors, backgrounds, borders, shadows, buttons, cards, navigation, and visual hierarchy.
+Identify the exact visual characteristics that make the reference recognizable.
+Treat those characteristics as fixed design rules throughout the entire development process.
+DO NOT reinterpret, modernize, redesign, simplify, or creatively improve the reference.
+Your job is to reproduce the reference, not to exercise independent design creativity.
+VISUAL FIDELITY RULES
+The following rules are mandatory:
+Colors
+Extract and reproduce the colors from the reference.
+Maintain the same background colors, surface colors, text colors, borders, and accent colors.
+Do not introduce additional colors unless absolutely necessary for functional status indicators.
+Do not replace the original palette with a trendy or more modern palette.
+Typography
+Match the reference's typography style as closely as possible.
+Reproduce font weights, sizes, line heights, letter spacing, text alignment, and hierarchy.
+Do not introduce unrelated font families or decorative typography.
+If the exact font cannot be identified, use the closest available alternative.
+Layout and Spacing
+Preserve the reference's layout structure and proportions.
+Match its container widths, section heights, margins, padding, alignment, and spacing.
+Do not arbitrarily change the positioning or proportions of elements.
+Maintain the same visual density and whitespace distribution.
+Components
+Reproduce the reference's buttons, cards, navigation elements, input fields, borders, corner radii, shadows, and other UI components.
+Do not substitute them with generic UI components.
+Do not use default browser styling.
+Do not introduce unnecessary gradients, glassmorphism, neumorphism, glowing effects, or decorative elements unless they are present in the reference.
+Images and Visual Elements
+Preserve the reference's image presentation, aspect ratios, cropping, positioning, and visual treatment.
+Do not add decorative illustrations, unnecessary icons, or stock graphics that change the original aesthetic.
+NO CREATIVE DEVIATION
+The following are STRICTLY PROHIBITED:
+Creating a completely different visual style.
+Using a generic e-commerce template.
+Applying a typical SaaS dashboard aesthetic.
+Making the website look like a Bootstrap, Material UI, or Tailwind template.
+Replacing the reference's layout with a more conventional layout.
+Introducing different card designs, button styles, or navigation patterns.
+Adding unnecessary animations or transitions.
+Changing the color palette because another combination looks better.
+Using random design trends or AI-generated styling decisions.
+If you are unsure how an element should look, derive its appearance from the attached reference. Never invent a new visual direction.
+DESIGN CONSISTENCY ACROSS ALL PAGES
+The reference's visual identity must remain consistent across:
+Customer storefront.
+Product cards.
+Product detail modal.
+Shopping cart.
+Checkout interface.
+Order tracking modal.
+Success screen.
+Footer.
+Chef login screen.
+Chef dashboard.
+Active orders.
+Archived orders.
+Analytics.
+Store settings.
+For components that do not have an exact equivalent in the reference, reuse the closest existing visual pattern.
+For example:
+A new modal must follow the reference's existing surface, spacing, typography, and border treatment.
+A new dashboard card must reuse the reference's card styling.
+New buttons must reuse the reference's button design.
+New forms must reuse the reference's input styling.
+Do not create a second design system for the admin dashboard.
+RESPONSIVE DESIGN
+Maintain the same design identity across desktop, tablet, and mobile.
+Responsive behavior must adapt the existing design rather than introduce an entirely different visual style.
+Preserve:
+Visual hierarchy.
+Typography character.
+Color relationships.
+Component styling.
+Spacing proportions.
+Overall brand identity.
+Do not use responsiveness as an excuse to redesign the interface.
+VISUAL QUALITY CONTROL — REQUIRED
+After implementation:
+Render the website and inspect actual screenshots.
+Compare the result against the attached reference.
+Identify differences in layout, typography, colors, spacing, borders, and component styling.
+Correct those differences.
+Repeat the comparison until the result closely matches the reference.
+Do not consider the design complete simply because the website looks attractive.
+The acceptance criterion is visual similarity to the reference, not independent aesthetic quality.
+BUSINESS & BRAND CONFIGURATION
+Business description:
+Car accessories & Packbags
+Website language:
+Arabic
+Customer service number:
+0 12 74211223
+Hero section background image:
+https://res.cloudinary.com/h74mxqsb/image/upload/v1795047367/image_f5e0b6e7_szxo2a.jpg
+Website logo and favicon:
+https://res.cloudinary.com/h74mxqsb/image/upload/v1795046274/Futuristic_Chrome_Carbon_Fiber_Loop_d5niba.png
+Middle website logo:
+https://res.cloudinary.com/h74mxqsb/image/upload/v1795046834/mhmd1_y0nxly.png
+Google Spreadsheet ID:
+1J9yRa4o4K7tHWzJEVSCESRfTH7Sgc5aS0wj7ZIiLioc
+TECHNICAL STACK & ARCHITECTURE
+Use ONLY HTML, CSS, and JavaScript.
+Frontend: HTML, CSS, and vanilla JavaScript.
+Backend: Node.js with Express (JavaScript).
+Development: Express server with appropriate development tooling.
+Production: Serve the completed frontend through Express.
+API: RESTful /api/* endpoints.
+Responsive, mobile-first implementation.
+JSON body limit of at least 15 MB for payment receipt uploads.
+Do not use TypeScript. Do not use a separate UI framework or component library. Keep the implementation maintainable and modular.
+PRODUCT CATALOG — GOOGLE SHEETS MULTI-TAB SYNC
+Connect to the configured Google Spreadsheet.
+Each worksheet represents a product category.
+Dynamically discover worksheet tabs, with configurable default-tab fallback.
+Fetch each tab as RFC-4180-compliant CSV.
+Exact column structure:
+Product Name | Price | Cost | Profit | Description | Primary Image | Prev | Extra Images
+Rules:
+Ignore the Prev column completely.
+Ignore spreadsheet formulas such as =IMAGE(...) when extracting image URLs.
+Support multiple extra image URLs and trailing columns, excluding Prev.
+Keep Cost and Profit strictly internal to the server. Never expose them through /api/products.
+If Profit is blank but Cost and Price exist, calculate Profit = Price - Cost.
+Snapshot unitProfitSnapshot into each order at checkout.
+Never generate fake products or placeholders if the sheet is empty.
+Show an honest empty-catalog state with a refresh button.
+Use a short cache TTL (15 seconds) and support ?fresh=1.
+PERSISTENCE — SUPABASE
+Persist the following reliably using Supabase:
+Orders.
+Order statuses.
+Rejection reasons.
+Archive flags.
+Store settings.
+Customer order histories.
+Synchronize on startup and every order creation, update, archive, or deletion.
+Ensure all active orders, archived orders, and customer order histories remain consistent across sessions and devices.
+SECTION 1 — CUSTOMER STOREFRONT (/)
+Store Status
+Poll /api/settings every 5 seconds.
+If isOpen === false:
+Show a prominent closed-store alert.
+Display reopening time (openTime).
+Hide category navigation and all product cards.
+Display a Store Closed panel with opening time, closing time, and custom admin note.
+Disable checkout.
+Enforce the closed-store check on POST /api/orders.
+Sticky Header
+Clickable brand icon and logo that reset filters and scroll to top.
+Live search filtering product name, category, and description.
+Clear search button.
+My Orders button opening order-tracking modal.
+Cart button with live quantity badge opening the cart drawer.
+Hero Section
+Studio vignette / clean gradient backdrop.
+Centered brand logo.
+Animated arched headline using two curved SVG <textPath> phrases.
+Small center brand icon.
+Smooth directional reveal animation.
+Rising hero showcase image using the supplied Hero Image URL.
+Important: All hero styling must follow the reference's visual identity. Do not introduce an unrelated hero design.
+Category Navigation
+Sticky horizontal scrollable category pills.
+All Products button.
+One button per Google Sheets category.
+Active category state with subtle upward movement.
+Refresh Catalog button calling /api/products?fresh=1.
+Product Cards
+Responsive 1 / 2 / 3-column grid.
+Each card includes:
+4:3 image showcase.
+Primary Image and Extra Images carousel.
+Touch swipe.
+Hover navigation arrows.
+Pagination dots.
+Lazy loading.
+Brand-icon fallback for failed images.
+Product title.
+Two-line description.
+Bold price and currency label.
+Buy Now button.
+Add + button.
+Temporary Added ✓ feedback.
+Clicking the card opens Product Detail Modal.
+Card styling must strictly reuse the attached reference.
+Product Detail Modal
+Include:
+Full image gallery.
+Previous/next arrows.
+Thumbnail strip.
+Category tag.
+Product title and full description.
+Unit price.
+Quantity selector.
+Live line total.
+Buy Now.
+Add to Cart.
+Shareable Product URLs
+Generate English-only slugs using Latin letters, digits, hyphens, and underscores.
+Example: /Z-020 or /Nike-Sport.
+Strip non-Latin characters.
+Fall back to sanitized product ID if no Latin characters exist.
+Display read-only URL and Copy button with feedback.
+Browser History
+Opening a product pushes /${slug} using history.pushState.
+Closing restores /.
+Support browser back/forward through popstate.
+Direct product URLs automatically open the correct modal after catalog loading.
+Cart & Checkout Drawer
+Three steps:
+cart → checkout → success
+Persist cart in localStorage.
+Cart
+Product thumbnail.
+Category and description.
+Line total.
+Quantity controls.
+Individual delete.
+Clear Cart.
+Dynamic delivery fee from Chef Dashboard.
+Checkout
+Required fields:
+Full Name.
+Phone Number.
+Detailed Delivery Address.
+Optional Delivery Notes.
+Payment options:
+Four electronic transfer/e-wallet options with logos and distinct active border colors.
+Cash on Delivery.
+For electronic payments:
+Show unified transfer number.
+Copy button.
+Exact transfer amount.
+Required Sender Wallet/Account Phone.
+Mandatory payment receipt screenshot upload.
+accept="image/*".
+Maximum 8 MB.
+Convert to Base64 DataURL.
+Live image preview.
+Remove button.
+For COD:
+Show confirmation card with the complete total including delivery.
+Live invoice:
+Subtotal.
+Home Delivery Fee.
+Grand Total.
+Success
+Generated Order Code (e.g. ORD-1001).
+Payment and delivery summary.
+Customer service Copy and WhatsApp buttons.
+Track in My Orders button.
+Continue Shopping button.
+Broadcast updates through BroadcastChannel.
+My Orders Modal
+Poll /api/orders every 4 seconds.
+Listen to BroadcastChannel.
+Display active and archived orders.
+Keep orders until permanently deleted by admin.
+Highlight newly placed orders.
+Status badges:
+Pending.
+In Progress.
+Finished.
+Rejected.
+When rejected, show the exact admin-written rejection reason directly below the status badge.
+Display:
+Itemized products.
+Payment method.
+Sender wallet phone.
+Delivery address.
+Applied delivery fee.
+Grand total.
+Footer
+Dark-tinted background.
+Brand logo.
+Business description.
+Customer Service & Complaints card.
+Configured phone numbers.
+One-click Copy with feedback.
+Direct WhatsApp buttons.
+Delivery and payment summary tags.
+Copyright notice.
+Never include a link to /chef in the public footer.
+SECTION 2 — CHEF / ADMIN DASHBOARD (/chef)
+VISUAL REQUIREMENT: The dashboard must use the same visual language as the attached website reference. Do not automatically switch to a generic admin dashboard design.
+Login & Authentication
+Secure login card.
+Password/PIN input.
+Show/hide toggle.
+Server-side verification through POST /api/chef/auth.
+Use CHEF_PIN environment variable.
+Session cookie and localStorage.
+Send credentials with all /api/chef/* requests.
+Logout and Back to Store buttons.
+Real-Time Notifications
+Web Audio API.
+Unlock audio after initial user interaction.
+Crisp two-tone notification chime for newly received orders.
+Poll every 4 seconds.
+Toast notification.
+Mute/Unmute toggle.
+Test chime when enabled.
+BroadcastChannel synchronization across tabs.
+Tab 1 — Active Orders
+Filters with live counters:
+All.
+Pending.
+In Progress.
+Finished.
+Rejected.
+Order cards:
+Order Code.
+Creation time.
+Status.
+Customer name.
+Clickable telephone number.
+Delivery address.
+Customer notes.
+Rejection reason.
+Itemized products.
+Delivery fee.
+Grand total.
+Payment Verification
+Payment method logo/name.
+Sender wallet phone.
+Inspect Receipt button.
+COD / Missing Receipt badges.
+Receipt modal:
+Transfer details.
+Expected total.
+Scrollable high-resolution receipt.
+Download Image button.
+Order Actions
+Pending:
+Start Preparing → In Progress.
+Reject Order → confirmation modal with required rejection reason.
+In Progress:
+Confirm Finished & Delivered → Finished and isPaid = true.
+Reject Order.
+Finished / Rejected:
+Archive Order.
+Thermal Receipt Printing
+Print button on every order.
+window.print().
+80mm thermal receipt layout.
+#printable-receipt-container.
+Include brand header, order code, date/time, customer/address, payment details, products, delivery fee, grand total, and support numbers.
+Tab 2 — Archived Orders
+Never automatically delete or expire archived orders.
+Persist across devices.
+Table containing order code, customer, status, payment method/wallet, total, date, receipt viewer, and print button.
+Actions:
+Multi-select checkboxes.
+Select All.
+Delete Selected (Bulk).
+Clear All Archive.
+Individual Delete.
+Every permanent deletion requires confirmation.
+Set isDeletedFromArchive = true and remove the order from both Archive and My Orders.
+Tab 3 — Sales & Profits Analytics
+Period filters:
+Today.
+Last 7 Days.
+Last 30 Days.
+Optional baseline reset:
+POST /api/chef/sales-profits/reset
+Calculate KPIs using Finished orders only:
+Total Sales Revenue.
+Total Net Profit.
+Profit Margin %.
+Successful Completed Orders.
+Total Items Sold.
+Net Profit:
+Sum of unitProfitSnapshot × quantity across sold items.
+IMPORTANT: Show unified business revenue and profit. Never split profits between individuals or partners.
+Detail Sub-Tabs
+Completed Orders Table
+Order code.
+Customer name and phone.
+Sold items.
+Payment method/wallet.
+Total.
+Completion date/time.
+Print Receipt.
+Sold Products Log Table
+Product name.
+Category.
+Quantity sold.
+Unit price.
+Line total.
+Unit/total product profit.
+Order code.
+Exact sale date/time.
+Totals footer.
+Tab 4 — Store Settings & Catalog Preview
+Store Control
+Live Open/Closed badge.
+Open/Close toggle.
+Opening time.
+Closing time.
+Customer Note textarea.
+Home Delivery Fee numeric input.
+Saving delivery fee must immediately update customer cart, checkout invoice, footer, and new orders.
+Prevent background polling from overwriting unsaved fields while the admin is typing.
+Synced Catalog Table
+Display:
+Product thumbnail.
+Product name.
+Category.
+Price.
+Description.
+Include Refresh from Google Sheets button.
+Keep internal cost/profit information separate from public endpoints.
+FINAL EXECUTION RULES
+Before considering the project complete, verify the following:
+A. Visual Reference Compliance
+The attached reference was analyzed before implementation.
+Colors match the reference.
+Typography matches the reference.
+Layout proportions match the reference.
+Card styling matches the reference.
+Button styling matches the reference.
+Borders, radii, and shadows match the reference.
+Spacing and visual hierarchy match the reference.
+No unrelated design system was introduced.
+Every page maintains the same visual identity.
+B. Functionality
+Google Sheets integration works.
+Product categories load dynamically.
+Search and filtering work.
+Product details and shareable URLs work.
+Cart persists correctly.
+Electronic payments and receipt uploads work.
+COD works.
+Orders persist through Supabase.
+Order tracking works.
+Admin authentication works.
+Order management works.
+Archiving and deletion work.
+Sales and profit calculations are accurate.
+Store settings synchronize correctly.
+Thermal receipt printing works.
+C. Final Instruction
+Do not sacrifice functionality for appearance, and do not sacrifice visual fidelity for convenience.
+Implement the complete application, test every major feature, inspect the rendered screenshots, and correct visual deviations from the attached reference.
+REMEMBER: THE REFERENCE IS THE DESIGN. YOUR JOB IS TO REPRODUCE IT, NOT TO INVENT A NEW ONE.

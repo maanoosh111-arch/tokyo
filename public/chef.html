@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TOKYO CHEF — لوحة تحكم الشيف</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://res.cloudinary.com/h74mxqsb/image/upload/v1796029915/TKYO-ICN_mnliiv.png"
+    />
+    <link rel="stylesheet" href="/css/tokyo.css" />
+  </head>
+  <body>
+    <!-- Top Dark Bar -->
+    <header class="chef-topbar">
+      <div class="chef-topbar-inner">
+        <div style="display:flex;align-items:center;gap:12px">
+          <img
+            src="https://res.cloudinary.com/h74mxqsb/image/upload/v1796029915/TKYO-ICN_mnliiv.png"
+            alt="TOKYO"
+            class="brand-icon"
+          />
+          <div>
+            <div style="font-family:'Metropolis',sans-serif;font-weight:900;font-size:1.3rem;color:#84d814;letter-spacing:-0.02em">
+              TOKYO CHEF
+            </div>
+            <div style="font-size:0.78rem;color:#cccccc;font-weight:600">إدارة الطلبات والأرباح وإعدادات المتجر</div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button id="chef-sound-toggle" type="button" class="btn-acid-sm hidden">🔔 الصوت مفعّل</button>
+          <button id="chef-test-chime" type="button" class="btn-green-sm hidden">اختبار التنبيه</button>
+          <a href="/" class="btn-outline" style="border-color:#555;background:#1a1a1a;color:#fff">العودة للمتجر</a>
+          <button id="chef-logout-btn" type="button" class="btn-danger hidden">تسجيل الخروج</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Login / Setup View -->
+    <section id="chef-login-section" class="chef-login-wrap">
+      <div class="chef-login-card">
+        <img
+          src="https://res.cloudinary.com/h74mxqsb/image/upload/v1796029915/TKYO-ICN_mnliiv.png"
+          alt="TOKYO"
+          style="width:56px;height:56px;margin:0 auto 10px"
+        />
+        <div style="font-family:'Metropolis',sans-serif;font-weight:900;font-size:2rem;color:#009a00;letter-spacing:-0.04em">
+          TOKYO
+        </div>
+        <h2 id="login-card-title" style="margin:4px 0 6px;font-weight:900;font-size:1.3rem">دخول لوحة الشيف</h2>
+        <p id="login-card-subtitle" style="margin:0 0 18px;color:#555;font-weight:600;font-size:0.9rem">
+          أدخل رمز الدخول السري لإدارة الطلبات
+        </p>
+
+        <form id="chef-login-form">
+          <div class="form-field" style="text-align:right">
+            <label for="chef-pin-input">رمز الدخول (PIN)</label>
+            <div style="position:relative;display:flex;align-items:center">
+              <input
+                id="chef-pin-input"
+                class="form-input"
+                type="password"
+                required
+                minlength="4"
+                placeholder="••••••"
+                style="padding-left:70px;direction:ltr;text-align:center;font-weight:800;letter-spacing:0.15em"
+              />
+              <button
+                id="toggle-pin-visibility"
+                type="button"
+                class="btn-outline"
+                style="position:absolute;left:6px;padding:4px 8px;font-size:0.78rem"
+              >
+                إظهار
+              </button>
+            </div>
+          </div>
+          <div id="login-error-msg" class="rejection-alert hidden" style="margin-bottom:12px"></div>
+          <button id="chef-login-submit" type="submit" class="btn-buy-now" style="width:100%;padding:11px;font-size:1rem">
+            دخول إلى اللوحة
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Authenticated Dashboard -->
+    <div id="chef-dashboard-section" class="hidden">
+      <nav class="chef-tabs-bar" aria-label="أقسام لوحة التحكم">
+        <div class="chef-tabs-inner">
+          <button type="button" class="cat-pill-btn active" data-tab="active">الطلبات النشطة</button>
+          <button type="button" class="cat-pill-btn" data-tab="archived">الأرشيف</button>
+          <button type="button" class="cat-pill-btn" data-tab="analytics">المبيعات والأرباح</button>
+          <button type="button" class="cat-pill-btn" data-tab="settings">الإعدادات والمنيو</button>
+        </div>
+      </nav>
+
+      <main class="chef-main">
+        <!-- Tab 1: Active Orders -->
+        <section id="tab-active"></section>
+
+        <!-- Tab 2: Archived Orders -->
+        <section id="tab-archived" class="hidden"></section>
+
+        <!-- Tab 3: Sales & Profits Analytics -->
+        <section id="tab-analytics" class="hidden"></section>
+
+        <!-- Tab 4: Store Settings & Catalog Preview -->
+        <section id="tab-settings" class="hidden"></section>
+      </main>
+    </div>
+
+    <!-- General Chef Modal (Receipt Viewer / Reject Reason / Confirmation) -->
+    <div id="chef-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card" style="max-width:620px">
+        <div class="modal-header">
+          <h3 id="chef-modal-title">تفاصيل</h3>
+          <button id="chef-modal-close" type="button" class="btn-modal-close" aria-label="إغلاق">×</button>
+        </div>
+        <div class="modal-body" id="chef-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- 80mm Thermal Receipt Print Container -->
+    <div id="printable-receipt-container" aria-hidden="true"></div>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+    <script type="module" src="/js/chef.js"></script>
+  </body>
+</html>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TOKYO - كريب وشاورما</title>
+    <meta name="description" content="TOKYO - Crepes &amp; Shawarma | أطيب كريب وشاورما طازج يومياً" />
+    <meta property="og:title" content="TOKYO - كريب وشاورما" />
+    <meta property="og:description" content="TOKYO - Crepes &amp; Shawarma | اطلب الآن أونلاين" />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://res.cloudinary.com/h74mxqsb/image/upload/v1796029915/TKYO-ICN_mnliiv.png"
+    />
+    <link rel="stylesheet" href="/css/tokyo.css" />
+  </head>
+  <body>
+    <!-- Closed Store Alert Banner -->
+    <div id="closed-banner" class="closed-banner hidden" role="alert">
+      المتجر مغلق حالياً — يعاد الافتتاح الساعة <span id="closed-banner-time">12:00 PM</span>
+    </div>
+
+    <!-- Sticky Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <button id="brand-reset-btn" class="brand-reset-btn" type="button" title="العودة للأعلى">
+          <img
+            src="https://res.cloudinary.com/h74mxqsb/image/upload/v1796029915/TKYO-ICN_mnliiv.png"
+            alt="TOKYO"
+            class="brand-icon"
+          />
+        </button>
+
+        <div class="header-search-wrap">
+          <span class="search-icon-mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            id="search-input"
+            class="header-search-input"
+            type="search"
+            placeholder="ابحث في المنيو (كريب، شاورما، صاروخ)..."
+            aria-label="بحث في المنتجات"
+          />
+          <button
+            id="search-clear-btn"
+            class="search-clear-btn hidden"
+            type="button"
+            title="مسح البحث"
+            aria-label="مسح البحث"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="header-actions">
+          <button id="my-orders-btn" class="btn-header-orders" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+              <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+            </svg>
+            <span>طلباتي</span>
+          </button>
+          <button id="cart-open-btn" class="btn-header-cart" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span>السلة</span>
+            <span id="cart-count-badge" class="cart-badge">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section (Reference TOKYO Metropolis Black + 3D Interactive Letter Flip) -->
+    <section class="hero-section" id="hero-section">
+      <div class="hero-inner">
+        <div class="hero-arch-wrap" aria-hidden="true">
+          <svg class="hero-arch-svg" viewBox="0 0 500 72">
+            <defs>
+              <path id="tokyo-arch-top" d="M 30,62 Q 250,4 470,62" />
+              <path id="tokyo-arch-sub" d="M 60,72 Q 250,24 440,72" />
+            </defs>
+            <text class="hero-arch-text-sub" text-anchor="middle">
+              <textPath href="#tokyo-arch-top" startOffset="50%">TOKYO — CREPES &amp; SHAWARMA</textPath>
+            </text>
+            <text class="hero-arch-text" text-anchor="middle">
+              <textPath href="#tokyo-arch-sub" startOffset="50%">طازج كل يوم • جودة طوكيو الأصلية</textPath>
+            </text>
+          </svg>
+        </div>
+
+        <div id="tokyo-hero-wordmark" class="tokyo-hero-wordmark" aria-label="TOKYO">
+          <!-- Interactive 3D flip letters rendered dynamically and synced with Google Sheets images -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Width Green Category Navigation Bar -->
+    <nav id="category-bar-wrap" class="category-bar-wrap" aria-label="تصنيفات المنيو">
+      <div class="category-bar-inner">
+        <div class="category-bar-main" id="category-pills-container">
+          <span class="category-bar-label">الصنف:</span>
+        </div>
+        <button
+          id="refresh-catalog-btn"
+          class="btn-refresh-catalog"
+          type="button"
+          title="تحديث القائمة"
+          aria-label="تحديث القائمة"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Product Showcase -->
+    <main class="catalog-section">
+      <div class="catalog-container">
+        <!-- Store Closed Panel -->
+        <div id="store-closed-panel" class="store-closed-panel hidden">
+          <div class="store-closed-badge">المتجر مغلق مؤقتاً</div>
+          <h2>نعتذر، توكيو مغلق الآن</h2>
+          <p>يمكنك العودة والطلب فور فتح المطبخ في الموعد المحدد</p>
+          <div class="store-closed-hours">
+            <div>وقت الافتتاح: <strong id="closed-open-time">12:00 PM</strong></div>
+            <div>وقت الإغلاق: <strong id="closed-close-time">02:00 AM</strong></div>
+          </div>
+          <div id="closed-admin-note" class="store-closed-note hidden"></div>
+        </div>
+
+        <!-- Catalog Status Row -->
+        <div id="catalog-status-row" class="catalog-status-row">
+          <div id="catalog-count" class="catalog-count">جاري تحميل المنيو...</div>
+        </div>
+
+        <!-- Empty Catalog State -->
+        <div id="empty-catalog-panel" class="empty-catalog-panel hidden">
+          <img
+            src="https://res.cloudinary.com/h74mxqsb/image/upload/v1796029915/TKYO-ICN_mnliiv.png"
+            alt="TOKYO"
+            style="width: 58px; height: 58px; margin: 0 auto"
+          />
+          <h3 id="empty-catalog-title">لا توجد منتجات متاحة حالياً</h3>
+          <p id="empty-catalog-desc">لم يتم العثور على أصناف في هذا القسم داخل الجدول حالياً.</p>
+          <button id="empty-refresh-btn" class="btn-buy-now" type="button">تحديث المنيو الآن</button>
+        </div>
+
+        <!-- Product Coverflow Swipe Showcase -->
+        <div id="products-grid" class="products-showcase"></div>
+      </div>
+    </main>
+
+    <!-- Dark About + Caution Tape + Footer (Strict Reference Bottom Section) -->
+    <footer class="dark-brand-section">
+      <div style="padding: 0 18px">
+        <div class="dark-about-card">
+          <div class="bracket-title">
+            <span class="bracket-mark" aria-hidden="true"></span>
+            <span>TOKYO — CREPES &amp; SHAWARMA</span>
+            <span class="bracket-mark" aria-hidden="true"></span>
+          </div>
+          <p class="dark-about-desc">
+            مطعم توكيو المتخصص في تحضير الكريب والشاورما والصاروخ بأجود المكونات الطازجة والخلطات الخاصة يومياً مع خدمة توصيل سريعة.
+          </p>
+
+          <div class="support-grid-box">
+            <div class="support-card-dark">
+              <h4>خدمة العملاء والشكاوى</h4>
+              <div class="support-phone-row">
+                <span id="footer-support-phone" class="support-phone-num">0123456789</span>
+                <div class="support-btn-group">
+                  <button id="footer-copy-phone-btn" class="btn-acid-sm" type="button">نسخ الرقم</button>
+                  <a
+                    id="footer-whatsapp-link"
+                    class="btn-green-sm"
+                    href="https://wa.me/20123456789"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    واتساب
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="support-card-dark">
+              <h4>التوصيل وطرق الدفع</h4>
+              <div class="footer-tags-row">
+                <span class="footer-tag-dark">توصيل للمنزل: <strong id="footer-delivery-fee">25</strong> LE</span>
+                <span class="footer-tag-dark">فودافون كاش</span>
+                <span class="footer-tag-dark">إنستاباي</span>
+                <span class="footer-tag-dark">اتصالات / أورنج كاش</span>
+                <span class="footer-tag-dark">الدفع عند الاستلام</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Acid-Green Caution Tape Ribbon -->
+      <div class="acid-tape-strip" aria-hidden="true">
+        <div class="acid-tape-track">
+          <span>◆ TOKYO CREPES ◆</span>
+          <span>★ SHAWARMA &amp; SAROKH ★</span>
+          <span>◆ FRESHLY ROLLED DAILY ◆</span>
+          <span>★ TOKYO_RESTAURANT ★</span>
+          <span>◆ HOT CREPES ◆</span>
+          <span>★ ORDER ONLINE ★</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom-core">
+        <div class="bracket-title">
+          <span class="bracket-mark" aria-hidden="true"></span>
+          <span>TOKYO_RESTAURANT</span>
+          <span class="bracket-mark" aria-hidden="true"></span>
+        </div>
+        <div class="footer-follow-label">تابعنا على</div>
+        <div class="footer-social-icons">
+          <a
+            id="social-wa-btn"
+            class="social-icon-link"
+            href="https://wa.me/20123456789"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+          </a>
+          <a class="social-icon-link" href="#hero-section" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a class="social-icon-link" href="#hero-section" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+          </a>
+        </div>
+
+        <div class="footer-giant-arabic-logo">توكيو</div>
+        <p class="footer-copy">© 2026 TOKYO - Crepes &amp; Shawarma. جميع الحقوق محفوظة.</p>
+      </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="detail-modal-header">تفاصيل الوجبة</h3>
+          <button id="detail-close-btn" class="btn-modal-close" type="button" aria-label="إغلاق">×</button>
+        </div>
+        <div class="modal-body" id="detail-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- My Orders Modal -->
+    <div id="orders-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>طلباتي — متابعة حالة الطلب</h3>
+          <button id="orders-close-btn" class="btn-modal-close" type="button" aria-label="إغلاق">×</button>
+        </div>
+        <div class="modal-body" id="orders-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Cart & Checkout Drawer -->
+    <div id="cart-drawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="drawer-panel">
+        <div class="drawer-header">
+          <h3 id="drawer-title">سلة الطلبات</h3>
+          <button id="drawer-close-btn" class="btn-modal-close" type="button" aria-label="إغلاق">×</button>
+        </div>
+        <div class="drawer-body" id="drawer-body"></div>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+    <script type="module" src="/js/store.js"></script>
+  </body>
+</html>
